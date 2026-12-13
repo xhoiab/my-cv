@@ -1,0 +1,42 @@
+# Xhoia Behlula
+
+**First-Year Software Engineering Student | Aspiring Software Developer**
+
+## Profile
+
+First-year Bachelor's student in Software Engineering with an interest in technology and software development. Currently building a foundation in programming, Linux, command-line tools, and version control.
+
+## Skills
+
+- Linux command line and Shell basics
+- Git and GitHub
+- Basic file management and Linux permissions
+- Version control fundamentals
+- my-cv/cssBasic Bash scripting
+- Problem-solving and independent learning
+
+## Education
+
+**Bachelor's Degree in Software Engineering**
+- Currently in the first year of studies.
+
+**Sami Frashëri High School**
+- Graduated in 2026.
+
+## Experience / Projects
+
+**Personal Learning Projects**
+- Practicing Linux commands and Shell scripting.
+- Creating and managing Git repositories.
+- Learning version control through Git and GitHub.
+
+## Languages
+
+- Albanian — Native
+- English — C1 (Advanced)
+- Italian — Basic
+
+## Contact
+
+- Email: xhoiaa.b@gmail.com
+- GitHub: https://github.com/xhoiab
