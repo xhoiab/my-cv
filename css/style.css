@@ -585,3 +585,175 @@ a:focus-visible {
         background: rgba(255, 255, 255, 0.58);
     }
 }
+
+
+/* =========================================================
+   INTERACTIVE FEATURES — THEME CONTROL + COPY EMAIL
+   ========================================================= */
+
+/* Header controls are inserted by js/script.js; HTML stays unchanged. */
+.site-controls {
+    display: flex;
+    justify-content: flex-end;
+    margin: 0 0 1.5rem;
+}
+
+.theme-toggle,
+.copy-email-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 42px;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid var(--lavender-strong);
+    border-radius: 3px;
+    background: var(--surface-white);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 500;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background-color 160ms ease, color 160ms ease,
+                border-color 160ms ease;
+}
+
+.copy-email-button {
+    min-height: 34px;
+    margin-inline-start: 0.55rem;
+    padding: 0.35rem 0.65rem;
+    border-color: var(--blue-strong);
+    font-size: 0.8rem;
+    vertical-align: middle;
+}
+
+.theme-toggle:hover,
+.copy-email-button:hover {
+    border-color: var(--lavender-strong);
+    background: var(--lavender-wash);
+}
+
+.theme-toggle:focus-visible,
+.copy-email-button:focus-visible {
+    outline: 3px solid var(--blue-strong);
+    outline-offset: 3px;
+}
+
+.copy-email-status {
+    display: inline-block;
+    margin-inline-start: 0.5rem;
+    color: var(--body-ink);
+    font-size: 0.82rem;
+    font-weight: 500;
+}
+
+/* Theme variables: the same layout and accent system work in both modes. */
+html[data-theme="dark"] {
+    color-scheme: dark;
+
+    --white: #201d28;
+    --surface-white: #292433;
+    --page-lavender: #1d1a25;
+    --ink: #f2edf8;
+    --body-ink: #d0c8da;
+    --muted: #aaa1b6;
+
+    --blue: #6685a5;
+    --blue-strong: #89afd2;
+    --blue-wash: #293746;
+
+    --lavender: #806a9f;
+    --lavender-strong: #b39bd7;
+    --lavender-wash: #30283d;
+
+    --hairline: #494052;
+}
+
+html[data-theme="dark"] body {
+    background: var(--page-lavender);
+    color: var(--ink);
+}
+
+html[data-theme="dark"] #profile {
+    background: linear-gradient(105deg, #30283d, #24202d 78%);
+    border-left-color: var(--lavender-strong);
+}
+
+html[data-theme="dark"] section h3 {
+    color: #eee8f5;
+}
+
+html[data-theme="dark"] section p,
+html[data-theme="dark"] section li,
+html[data-theme="dark"] header p,
+html[data-theme="dark"] footer {
+    color: var(--body-ink);
+}
+
+html[data-theme="dark"] a {
+    color: #b8d5f0;
+    text-decoration-color: var(--blue-strong);
+}
+
+html[data-theme="dark"] a:hover {
+    color: #d5c2f2;
+    text-decoration-color: var(--lavender-strong);
+}
+
+html[data-theme="dark"] .profile-image {
+    background: var(--surface-white);
+    border-color: var(--lavender-strong);
+    box-shadow: 7px 7px 0 rgba(102, 133, 165, 0.22);
+}
+
+html[data-theme="dark"] .theme-toggle,
+html[data-theme="dark"] .copy-email-button {
+    background: #292433;
+    color: var(--ink);
+    border-color: var(--lavender-strong);
+}
+
+html[data-theme="dark"] .theme-toggle:hover,
+html[data-theme="dark"] .copy-email-button:hover {
+    background: #393047;
+}
+
+html[data-theme="dark"] .copy-email-status {
+    color: var(--body-ink);
+}
+
+@media (max-width: 580px) {
+    .site-controls {
+        margin-bottom: 1.25rem;
+    }
+
+    .theme-toggle {
+        min-height: 40px;
+        padding-inline: 0.75rem;
+    }
+
+    .copy-email-button {
+        margin-top: 0.45rem;
+        margin-inline-start: 0;
+    }
+
+    #contact li:first-child {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.25rem 0.45rem;
+    }
+
+    .copy-email-status {
+        flex-basis: 100%;
+        margin-inline-start: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .theme-toggle,
+    .copy-email-button {
+        transition: none;
+    }
+}

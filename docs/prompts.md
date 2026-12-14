@@ -28,3 +28,21 @@ Create the website styling in css/style.css while keeping the HTML content and J
 
 ### Result
 Developed a responsive stylesheet with an editorial two-column layout, restrained colors, typography, section dividers, profile-photo styling, and accessibility-focused details.
+
+### Prompt for javascript
+
+## 5. Light and Dark Mode Toggle
+
+**Prompt summary**
+
+Implement a light and dark mode toggle for the CV website. Add the functionality in `js/script.js` and the corresponding styles in `css/style.css`. Allow users to switch between light and dark themes, remember their selected preference using local storage, and ensure the toggle is accessible by keyboard, clearly labeled, and responsive on desktop and mobile. Preserve the existing HTML content and functionality.
+
+**Result:** Implemented an accessible light/dark mode toggle with persistent theme preferences and coordinated styling for both themes.
+
+## 6. Copy Email Button
+
+**Prompt summary**
+
+Add a copy email button next to the email address in the Contact section. Implement the functionality in `js/script.js` and the styling in `css/style.css`. When clicked, the button should copy the email address to the clipboard and temporarily display an "Email copied!" confirmation. Include a fallback for browsers where the Clipboard API is unavailable, provide accessible feedback, and ensure the button works on desktop and mobile.
+
+**Result:** Implemented a copy email button with clipboard functionality, fallback support, and accessible success or error feedback.
