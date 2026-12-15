@@ -9,7 +9,7 @@
 :root {
     color-scheme: light;
 
-    --page-background: #c5b2dc;
+    --page-background: #C5B2DC;
     --surface: #fcfaff;
     --surface-soft: #f3edf9;
 
@@ -226,7 +226,7 @@ main > section:nth-child(even) {
     margin-block: 0.75rem 0;
     border-top: 0;
     border-left: 3px solid var(--lavender-strong);
-    background: rgba(252, 250, 255, 0.55);
+    background: #D1C2E3;
 }
 
 /* ---------- Section typography ---------- */
