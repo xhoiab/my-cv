@@ -10,9 +10,29 @@
 </head>
 <body>
     <header>
-        <img src="images/profile.jpeg" alt="Portrait of Xhoia Behlula" class="profile-image">
-        <h1>Xhoia Behlula</h1>
-        <p>First-Year Software Engineering Student | Aspiring Software Developer</p>
+        <div class="header-controls">
+            <button
+                type="button"
+                class="theme-toggle"
+                aria-label="Switch to dark mode"
+                title="Switch to dark mode"
+            >
+                <span aria-hidden="true">☾</span>
+            </button>
+        </div>
+
+        <div class="header-profile">
+            <img
+                src="images/profile.jpeg"
+                alt="Portrait of Xhoia Behlula"
+                class="profile-image"
+            >
+
+            <div class="header-text">
+                <h1>Xhoia Behlula</h1>
+                <p>First-Year Software Engineering Student | Aspiring Software Developer</p>
+            </div>
+        </div>
     </header>
 
     <main>
@@ -73,8 +93,23 @@
         <section id="contact">
             <h2>Contact</h2>
             <ul>
-                <li>Email: <a href="mailto:xhoiaa.b@gmail.com">xhoiaa.b@gmail.com</a></li>
-                <li>GitHub: <a href="https://github.com/xhoiab" target="_blank" rel="noopener noreferrer">github.com/xhoiab</a></li>
+                <li>
+                    Email:
+                    <a href="mailto:xhoiaa.b@gmail.com">xhoiaa.b@gmail.com</a>
+                    <button
+                        type="button"
+                        class="copy-email"
+                        aria-label="Copy email address"
+                        title="Copy email address"
+                    >
+                        <span aria-hidden="true">▢</span>
+                    </button>
+                    <span class="copy-feedback" role="status" aria-live="polite"></span>
+                </li>
+                <li>
+                    GitHub:
+                    <a href="https://github.com/xhoiab" target="_blank" rel="noopener noreferrer">github.com/xhoiab</a>
+                </li>
             </ul>
         </section>
     </main>

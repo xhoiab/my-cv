@@ -1,119 +1,105 @@
 
 document.addEventListener("DOMContentLoaded", () => {
-  // ------------------------------
-  // Light / Dark Mode Toggle
-  // ------------------------------
+    // --------------------------------
+    // Light / Dark Mode Toggle
+    // --------------------------------
 
-  const header = document.querySelector("body > header");
+    const themeButton = document.querySelector(".theme-toggle");
 
-  if (header) {
-    const controls = document.createElement("div");
-    controls.className = "site-controls";
+    if (themeButton) {
+        const icon = themeButton.querySelector("span");
 
-    const themeButton = document.createElement("button");
-    themeButton.type = "button";
-    themeButton.className = "theme-toggle";
+        const setTheme = (theme) => {
+            const isDark = theme === "dark";
 
-    controls.appendChild(themeButton);
-    header.prepend(controls);
+            document.documentElement.dataset.theme = theme;
 
-    let savedTheme = "light";
+            // Moon switches to dark mode; sun switches to light mode.
+            icon.textContent = isDark ? "☀" : "☾";
 
-    try {
-      savedTheme = localStorage.getItem("cv-theme") || "light";
-    } catch (error) {
-      // Continue with the default theme if storage is unavailable.
-    }
+            const label = isDark
+                ? "Switch to light mode"
+                : "Switch to dark mode";
 
-    const setTheme = (theme) => {
-      document.documentElement.dataset.theme = theme;
+            themeButton.setAttribute("aria-label", label);
+            themeButton.setAttribute("title", label);
+            themeButton.setAttribute("aria-pressed", String(isDark));
 
-      const isDark = theme === "dark";
+            try {
+                localStorage.setItem("cv-theme", theme);
+            } catch (error) {
+                // Theme still works if local storage is unavailable.
+            }
+        };
 
-      themeButton.textContent = isDark
-        ? "☀ Light mode"
-        : "☾ Dark mode";
+        let savedTheme = "light";
 
-      themeButton.setAttribute(
-        "aria-label",
-        isDark ? "Switch to light mode" : "Switch to dark mode"
-      );
-
-      themeButton.setAttribute("aria-pressed", String(isDark));
-
-      try {
-        localStorage.setItem("cv-theme", theme);
-      } catch (error) {
-        // The theme still works for the current page session.
-      }
-    };
-
-    setTheme(savedTheme === "dark" ? "dark" : "light");
-
-    themeButton.addEventListener("click", () => {
-      const currentTheme = document.documentElement.dataset.theme;
-      setTheme(currentTheme === "dark" ? "light" : "dark");
-    });
-  }
-
-  // ------------------------------
-  // Copy Email Button
-  // ------------------------------
-
-  const emailLink = document.querySelector(
-    '#contact a[href="mailto:xhoiaa.b@gmail.com"]'
-  );
-
-  if (emailLink) {
-    const copyButton = document.createElement("button");
-    copyButton.type = "button";
-    copyButton.className = "copy-email-button";
-    copyButton.textContent = "Copy email";
-    copyButton.setAttribute("aria-label", "Copy email address");
-
-    const status = document.createElement("span");
-    status.className = "copy-email-status";
-    status.setAttribute("role", "status");
-    status.setAttribute("aria-live", "polite");
-
-    emailLink.insertAdjacentElement("afterend", copyButton);
-    copyButton.insertAdjacentElement("afterend", status);
-
-    const copyWithFallback = (email) => {
-      const textarea = document.createElement("textarea");
-      textarea.value = email;
-      textarea.setAttribute("readonly", "");
-      textarea.style.position = "absolute";
-      textarea.style.left = "-9999px";
-
-      document.body.appendChild(textarea);
-      textarea.select();
-
-      const successful = document.execCommand("copy");
-      textarea.remove();
-
-      return successful;
-    };
-
-    copyButton.addEventListener("click", async () => {
-      const email = "xhoiaa.b@gmail.com";
-
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(email);
-        } else {
-          const successful = copyWithFallback(email);
-
-          if (!successful) {
-            throw new Error("Copy failed");
-          }
+        try {
+            savedTheme = localStorage.getItem("cv-theme") || "light";
+        } catch (error) {
+            // Use light mode if storage is unavailable.
         }
 
-        status.textContent = "Email copied!";
-      } catch (error) {
-        status.textContent =
-          "Unable to copy. Please copy the email manually.";
-      }
-    });
-  }
+        setTheme(savedTheme === "dark" ? "dark" : "light");
+
+        themeButton.addEventListener("click", () => {
+            const currentTheme =
+                document.documentElement.dataset.theme;
+
+            setTheme(currentTheme === "dark" ? "light" : "dark");
+        });
+    }
+
+    // --------------------------------
+    // Copy Email Button
+    // --------------------------------
+
+    const emailLink = document.querySelector(
+        '#contact a[href="mailto:xhoiaa.b@gmail.com"]'
+    );
+
+    const copyButton = document.querySelector(".copy-email");
+
+    const copyStatus = document.querySelector(".copy-feedback");
+
+    if (emailLink && copyButton && copyStatus) {
+        const email = emailLink.href.replace("mailto:", "");
+
+        const copyWithFallback = (text) => {
+            const textarea = document.createElement("textarea");
+
+            textarea.value = text;
+            textarea.setAttribute("readonly", "");
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
+
+            document.body.appendChild(textarea);
+            textarea.select();
+
+            const successful = document.execCommand("copy");
+
+            textarea.remove();
+
+            return successful;
+        };
+
+        copyButton.addEventListener("click", async () => {
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(email);
+                } else {
+                    const successful = copyWithFallback(email);
+
+                    if (!successful) {
+                        throw new Error("Copy failed");
+                    }
+                }
+
+                copyStatus.textContent = "Email copied!";
+            } catch (error) {
+                copyStatus.textContent =
+                    "Unable to copy. Please copy the email manually.";
+            }
+        });
+    }
 });
